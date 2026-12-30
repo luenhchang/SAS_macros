@@ -1,0 +1,7 @@
+{
+  "bundle": "t009_macro_NIS_long2wide",
+  "source_file": "reshape_univar_long2wide.sas",
+  "source_blob_sha": "50f5f6222294c0de8965d4bdf98edd269a161c81",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %NIS_long2wide called on a six-row long dataset; original file plus caller"
+}

@@ -1,0 +1,17 @@
+                                                   The Jenner System            09:12 Wednesday, December 30, 2026     1
+
+                        C
+                        R
+                        F
+              C         _
+              R         s
+              F         e
+         s    _         c                                                q
+  s      b    p         t                                                u                                            r
+O u  s   p    a         i                                                e                                            u
+b b  b   _    g         o                                                r                                            l
+s j  p   c    e         n                                                y                                            e
+
+1 2 300 300 page12 Vital signs The Systolic BP (300) should be between 60 and 250 mmHg. Please check the Systolic BP. 7
+2 3  40 40  page12 Vital signs The Systolic BP (40) should be between 60 and 250 mmHg. Please check the Systolic BP.  7
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T09:13:11Z",
+  "_captured_run_id": "r_9173ec55f31e4a98aa9a7943e47202fb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.VISITS has 6 observations and 3 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.VISITS.",
+    "NOTE: The data set WORK.VISITS_SORT has 6 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

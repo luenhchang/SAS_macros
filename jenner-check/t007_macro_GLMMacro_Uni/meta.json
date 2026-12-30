@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_macro_GLMMacro_Uni",
+  "source_file": "linear_reg_univariate.sas",
+  "source_blob_sha": "4dd44a83d24dc0b32e861d8a72c268d53f6b8049",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %GLMMacro_Uni called twice against sashelp.class; original file plus caller"
+}

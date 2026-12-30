@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*********************************************************************************************************************
+5          * filename			: editCheck_range.sas
+6          * programmer	: Chang, Tristan Tang
+7          * purpose			: output numeric data that should have been within reason ranges
+8          * how to use 		: run the macro once per variable
+9          * note				:
+10         * date creatd		: 01Oct2014
+11         ------------------------------------------------------------------------------------------------------------------------------
+12         Date				Update
+13         -------------------------------------------------------------------------------------------------------------------------------
+14         06Oct2014	changed "Page" to "page"
+15         01Oct2014	program header copied from "editCheck_numeric_blank.sas"
+16         -----------------------------------------------------------------------------------------------------------------------------*/
+17         /*output numeric data that is not within a reasonable range */
+18         %macro rangeCheck(	var=			/*variable used in the conditional processing, may be newly created variable or annotated variable name*/
+19         									,ovar=		/*Original variable (annotated variable name on CRF)*/
+20         									,page=		/*page number on the CRF, type 'xx' with no gap between page and xx*/
+21         									,section=	/*section title on the CRF*/
+22         									,varname= /*variable name printed on the CRF, should be readable to sponsors*/
+23         									,rule=		/*text corresponding to a particular rule number in the DVP*/
+24         									,unit=		/*unit text of the data*/
+25         									,upper=		/*upper bound of the reasonable range*/
+26         									,lower=		/*lower bound of the reasonable range*/
+27         								);
+28         	if &var. not=. then do;
+29         		if &var. > &upper. or &var. < &lower. then do;
+30         			CRF_page= 		"page&page.";
+31         			CRF_section=	"&section.";
+32         			query= "The &varname. ("||compress(&ovar.,'')||") should be between &lower. and &upper. &unit.. Please check the &varname.. ";
+33         			rule= &rule.;
+34         			output;
+35         		end;
+36         	end;
+37         %mend rangeCheck;
+38
+39
+40         data crf;
+41           input subj sbp sbp_c $ 8.;
+42           datalines;
+47         ;
+48         run;
+
+NOTE: The data set WORK.CRF has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49         data range_queries;
+50           set crf;
+51           %rangeCheck(var=sbp, ovar=sbp_c, page=12, section=Vital signs, varname=Systolic BP, rule=7, unit=mmHg, upper=250, lower=60);
+52         run;
+
+NOTE: There were 4 observations read from the data set WORK.CRF.
+NOTE: The data set WORK.RANGE_QUERIES has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         proc print data=range_queries; run;
+
+NOTE: There were 2 observations read from the data set WORK.RANGE_QUERIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

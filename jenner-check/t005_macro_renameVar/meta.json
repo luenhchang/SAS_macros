@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_macro_renameVar",
+  "source_file": "rename_variables.sas",
+  "source_blob_sha": "39cf2337c050f9a499234097ec85e6a6899c1fba",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %renameVar called on a four-row inline dataset with 99 codes; original file plus caller"
+}
