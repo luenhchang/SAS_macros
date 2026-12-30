@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T09:13:11Z",
+  "_captured_run_id": "r_e223ba48840b4f3fb559577d7ea18236",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPH has 4 observations and 4 variables.",
+    "NOTE: There were 4 observations read from the data set WORK.SPH."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

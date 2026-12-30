@@ -1,0 +1,88 @@
+                                                   The Jenner System            09:11 Wednesday, December 30, 2026     1
+
+                                                   The GLM Procedure
+
+                                         Number of Observations Read        19
+                                         Number of Observations Used        19
+
+
+                                                   The Jenner System            09:11 Wednesday, December 30, 2026     2
+
+                                                   The GLM Procedure
+                                              Dependent Variable: Weight                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  9646.904129  9646.904129    800.95    <.0001
+                        Error                  17   204.753766    12.044339                    
+                        Corrected Total        18  9851.657895                                 
+
+                                       R-Square  Coeff Var  Root MSE  Weight Mean
+                                       --------  ---------  --------  -----------
+                                       0.979216   3.570082  3.470496     97.21053
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Height           1  9646.904129  9646.904129    800.95    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Height           1  9646.904129  9646.904129    800.95    <.0001
+
+                                                           Standard                    
+                                Parameter      Estimate       Error   t Value  Pr > |t|
+                                ---------  ------------  ----------  --------  --------
+                                Intercept  -182.8680180  9.92837822    -18.42    <.0001
+                                Height        4.5674125  0.16138670     28.30    <.0001
+
+
+                                                   The Jenner System            09:11 Wednesday, December 30, 2026     3
+
+                                                   The GLM Procedure
+
+                                         Number of Observations Read        19
+                                         Number of Observations Used        19
+
+
+                                                   The Jenner System            09:11 Wednesday, December 30, 2026     4
+
+                                                   The GLM Procedure
+                                              Dependent Variable: Weight                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  8938.527700  8938.527700    166.41    <.0001
+                        Error                  17   913.130195    53.713541                    
+                        Corrected Total        18  9851.657895                                 
+
+                                       R-Square  Coeff Var  Root MSE  Weight Mean
+                                       --------  ---------  --------  -----------
+                                       0.907312   7.539258  7.328952     97.21053
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  8938.527700  8938.527700    166.41    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  8938.527700  8938.527700    166.41    <.0001
+
+                                                            Standard                    
+                                Parameter      Estimate        Error   t Value  Pr > |t|
+                                ---------  ------------  -----------  --------  --------
+                                Intercept  -98.20129870  15.24118187     -6.44    <.0001
+                                Age         14.85129870   1.15125977     12.90    <.0001
+
+
+                                                   The Jenner System            09:11 Wednesday, December 30, 2026     5
+
+                                                                                N_
+Obs    _Variable    Estimate    Biased     StdErr      P_Value     RSquare    of_Obs    CI_lower    CI_upper    Variable
+
+ 1      Height        4.5674       0      0.16139    9.6616E-16     .            .        4.2511      4.8837     Height
+ 2      height         .           .       .         .             0.97922      19         .           .         height
+ 3      Age          14.8513       0      1.15126    3.3025E-10     .            .       12.5948     17.1078     Age
+ 4      age            .           .       .         .             0.90731      19         .           .         age
+

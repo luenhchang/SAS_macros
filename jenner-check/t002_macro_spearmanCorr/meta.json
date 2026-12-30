@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_spearmanCorr",
+  "source_file": "spearman_correlation.sas",
+  "source_blob_sha": "cf7201a7c69d9dc364329ed22c5fc7a40bae46ee",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %spearmanCorr called on a small two-site dataset; script.sas is the original file followed by a short caller with inline data"
+}

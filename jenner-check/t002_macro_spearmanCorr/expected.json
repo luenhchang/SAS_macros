@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T09:13:11Z",
+  "_captured_run_id": "r_684460f8ecec4fedb041c09532b55143",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPCORR has 1 observations and 1 variables.",
+    "NOTE: The data set WORK.TW has 20 observations and 5 variables.",
+    "NOTE: There were 20 observations read from the data set WORK.TW."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

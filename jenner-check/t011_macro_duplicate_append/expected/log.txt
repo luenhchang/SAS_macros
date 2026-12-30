@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*********************************************************************************************************************
+5          * filename	: duplicate_APPEND.sas
+6          * macro call: %duplicate_append;
+7          * author	: Chang
+8          * folder	: C:\SAS_macros_chang\
+9          * purpose	:
+10         * NOTE		: create empty data sets first when this macro is run alone
+11         * ref		:
+12         http://stackoverflow.com/questions/18667379/simple-iteration-through-array-with-proc-sql-in-sas
+13         http://support.sas.com/resources/papers/proceedings11/113-2011.pdf
+14         ------------------------------------------------------------------------------------------------------------------------------
+15         Date		Update
+16         -------------------------------------------------------------------------------------------------------------------------------
+17         16Jul2015	generated 4 PROC APPEND blocks that are used in NIS_04_subset_DX_PR.sas. PROC COMPARE showed
+18         	consistency between data sets generated using this macro and data sets using 4 append procedures manually typed
+19         16Jul2015	program header copied from NIS_surveyfreq.sas
+20         -----------------------------------------------------------------------------------------------------------------------------*/
+21
+22         %macro duplicate_append(outputlib=
+23         						,list=
+24         						);
+25
+26         	%let n=%sysfunc(countw(&list));
+27         		%do i=1 %to &n;
+28                 	%let val = %scan(&list,&i);
+29         				proc append base=&outputlib.._NIS_&val.
+30         							data= &val.
+31         							force;
+32         				run;
+33         		%end;
+34         %mend duplicate_append;
+35
+36
+37         data a; x=1; run;
+
+NOTE: The data set WORK.A has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         data b; x=2; run;
+
+NOTE: The data set WORK.B has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         data work._NIS_a; x=0; run;
+
+NOTE: The data set WORK._NIS_A has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         data work._NIS_b; x=0; run;
+
+NOTE: The data set WORK._NIS_B has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         %duplicate_append(outputlib=work, list=a b);
+NOTE: Appending WORK.A to WORK._NIS_A.
+NOTE: There were 1 observations read from the data set WORK.A.
+NOTE: 1 observations added.
+NOTE: The data set WORK._NIS_A has 2 observations and 1 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Appending WORK.B to WORK._NIS_B.
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: 1 observations added.
+NOTE: The data set WORK._NIS_B has 2 observations and 1 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         proc print data=work._NIS_a; run;
+
+NOTE: There were 2 observations read from the data set WORK._NIS_A.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         proc print data=work._NIS_b; run;
+
+NOTE: There were 2 observations read from the data set WORK._NIS_B.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

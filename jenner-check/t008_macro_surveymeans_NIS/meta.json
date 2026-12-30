@@ -1,0 +1,7 @@
+{
+  "bundle": "t008_macro_surveymeans_NIS",
+  "source_file": "NIS_surveymeans.sas",
+  "source_blob_sha": "5632ae1fb62bb530834f36da6472d138231e1867",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %surveymeans_NIS called on a 60-row simulated design (TRENDWT/HOSPID/NIS_STRATUM); original file plus caller"
+}

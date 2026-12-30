@@ -1,0 +1,142 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*********************************************************************************************************************
+5          * filename	: NIS_surveymeans.sas
+6          * macro call	: %surveymeans_NIS;
+7          * author		: Chang
+8          * path			: "C:\SAS_macros_chang\NIS_surveymeans.sas"
+9          * NOTE		: 	this macro generates an output data set with variables from &stat and &by_var
+10         						statistic keywords different from SAS spelling will get you caught at the last step
+11         *ref: http://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_surveymeans_sect005.htm
+12         ------------------------------------------------------------------------------------------------------------------------------
+13         Date				Update
+14         -------------------------------------------------------------------------------------------------------------------------------
+15         20150813	moved keep from the end to the beginning of SAS data set name
+16         20150721	added &outputlib
+17         20150711	analysed NIS_05_descriptive_statistics.sas. Results identical to estimates from non-macro code
+18         20150427	analysed data set NIS_2012_core in file SASLoad_NIS_master_program.sas
+19         20150427	program header copied from linear_reg_multivariate.sas
+20         -----------------------------------------------------------------------------------------------------------------------------*/
+21
+22         %macro surveymeans_NIS (ds=
+23         											,stat=
+24         											,var=
+25         											,by_var=
+26         											,weight= 	TRENDWT
+27         											,cluster= 	HOSPID
+28         											,strata= 	NIS_STRATUM
+29         											,yn_class= 	No
+30         											,class=
+31         											,yn_domain= No
+32         											,domain=
+33         											,output_ds=
+34         											,keep_var= &by_var. &stat.
+35         											,outputlib=
+36         											);
+37         /*prevent result viewer window from popping up*/
+38         ods html close;
+39         ods listing close;
+40
+41         /*sort the data first by variables similar to the by group in the next procedure*/
+42         	proc sort data= &ds.;
+43         		by		&by_var.;
+44         	run;
+45
+46         /*calculate national estimates for numeric variables*/
+47         	proc surveymeans data= &ds. &stat. ;
+48         		by		&by_var.;
+49         		var 	&var.;
+50         		weight	&weight.;
+51         		cluster	&cluster.;
+52         		strata	&strata.;
+53         	/*	%if &yn_class.=Y 		%then class &class.;;
+54         		%if &yn_domain.=Y 	%then domain &domain.;;
+55         	*/
+56         /*output statistics to a temporary data set*/
+57         		ods output Statistics= &output_ds.;
+58         	run;
+59
+60         /*keep desired variables in the output data set*/
+61         	data &outputlib..keep_&output_ds.;
+62         		set &output_ds. (keep= &keep_var.);
+63         	run;
+64
+65         /*delete the temporary data set*/
+66         	proc datasets library=work;
+67         		delete &output_ds.;
+68         	run;
+69         	quit;
+70
+71         %mend surveymeans_NIS;
+72
+73
+74         data nis;
+75           do i=1 to 60;
+76             NIS_STRATUM = 1 + mod(i,3);
+77             HOSPID = 100 + mod(i,6);
+78             TRENDWT = 5 + mod(i,4);
+79             LOS = 2 + mod(i*7,9);
+80             AGE = 30 + mod(i*11,40);
+81             YEAR = 2011 + (i>30);
+82             output;
+83           end;
+84         run;
+
+NOTE: The data set WORK.NIS has 60 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         %surveymeans_NIS(ds=nis, stat=mean stderr, var=LOS AGE, by_var=YEAR, output_ds=sm_out, keep_var=YEAR VarName Mean StdErr, outputlib=work);
+NOTE: There were 60 observations read from the data set WORK.NIS.
+NOTE: The data set WORK.NIS has 60 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.SM_OUT has 4 observations and 4 variables.
+NOTE: PROCEDURE SURVEYMEANS used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.18 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.SM_OUT.
+NOTE: The data set WORK.KEEP_SM_OUT has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: 
+                       Directory
+
+       Libref             WORK
+       Engine             PARQUET
+       Physical Name      /tmp/work/r_d7d356de4b824f6ebabf6b10e338875b/work/968f1be0-c003-4b55-8c64-5805e725be4a
+       Filename           /tmp/work/r_d7d356de4b824f6ebabf6b10e338875b/work/968f1be0-c003-4b55-8c64-5805e725be4a
+
+       #    Name                             Member Type  File Size  Last Modified
+       --------------------------------------------------------------------------------
+       1    KEEP_SM_OUT                      DATA               4KB  12/30/2026 09:11:33
+       2    NIS                              DATA               5KB  12/30/2026 09:11:33
+       3    SM_OUT                           DATA               3KB  12/30/2026 09:11:33
+
+NOTE: Deleting WORK.SM_OUT (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86         proc print data=keep_sm_out; run;
+
+NOTE: There were 4 observations read from the data set WORK.KEEP_SM_OUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

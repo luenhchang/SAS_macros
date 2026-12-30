@@ -1,0 +1,8 @@
+                                                   The Jenner System            09:12 Wednesday, December 30, 2026     1
+
+     Obs    id    yr2004    yr2005    yr2006    yr2007    yr2008    yr2009    yr2010    yr2011    yr2012    yr2013
+
+      1      1       5         7         .         9         .         .         .         .         .         .
+      2      2       3         .         .         .         .         .         .         .         .         8
+      3      3       .         .         .         .         .         .         4         .         .         .
+

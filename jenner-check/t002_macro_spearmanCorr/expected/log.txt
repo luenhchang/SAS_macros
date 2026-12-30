@@ -1,0 +1,148 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*#######################################################################################################################;
+5          * filename: spearman_correlation.sas
+6          * author: 	Chang
+7          * path: 	"C:\Now\(Project) RFID_r3_Homing_r1\Ben analysis\macros_chang\spearman_correlation.sas"
+8          * purpose: 	Spearman rank correlation (1) between 2 non-parametric variables (2) between one categorical and one continuous
+9          			variable
+10         * Note: 	(1) codes here are for correlation betwen a single Y (var1) and different Xs (var2). All output to a single dataset
+11                 	(2) attempt to rename variables created two sets of duplicated columns so I used label instead
+12         ------------------------------------------------------------------------------------------------------------------------------
+13         Date		Update
+14         -------------------------------------------------------------------------------------------------------------------------------
+15         11Mar2014	add section header
+16         11Mar2014	analysed correlation between EDvolume and day_low_temp
+17         04Jan2014	add retain to reorder columns. working
+18         02Jan2014	analysed correlation between log10_homing speed and 5 other factos
+19         -----------------------------------------------------------------------------------------------------------------------------*/
+20
+21         /**********************************************************************************************************************
+22         *SECTION spearman correlation
+23         -----------------------------------------------------------------------------------------------------------------------
+24         data	description
+25         -----------------------------------------------------------------------------------------------------------------------
+26         spCorr	CREATE a blank tables to accumulate output from each loop
+27         _spCorr	temporary data set for storing output of each loop
+28         ---------------------------------------------------------------------------------------------------------------------*/
+29
+30         /*step 1: create a blank data set*/
+31         data spCorr;
+32         	 test='delete this observation';  ** ben - the first line of table will be missing.  I just add this note to remind you to delete this first row.;
+33         run;
+
+NOTE: The data set WORK.SPCORR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         %macro spearmanCorr (	data=,
+36         						by_groups=,
+37         						var1=,
+38         						var2=);
+39         /*step 2: sort data*/
+40         	proc sort data= &data.; by &by_groups.; run;
+41
+42         /*step 3: perform spearman correlation*/
+43         	proc corr data=&data. SPEARMAN;
+44         		by &by_groups.;
+45         	   	var &var1. &var2. ;
+46         		ods output SpearmanCorr = _spCorr;
+47            	run;
+48
+49         /*step 4: reorder columns so grouping var go left and stat results go right*/
+50         	data spCorr;
+51         		retain data test Variable &by_groups. &var1. P&var1. sigCorr;
+52         		length Variable $30.;
+53         		set	spCorr
+54         				_spCorr(where= (Variable= "&var2." ) 					/*double quote to get value*/
+55         								keep= &by_groups. Variable &var1. P&var1. in=a);/*no quoted macro for macro variables*/
+56         		if a then do; test='spearman correlation '; data="&data."; end;
+57         		if P&var1. < 0.05 then sigCorr='Y'; else sigCorr='';
+58         		if test=:'delete' then delete;
+59         		label &var1.='spCorrCoef' P&var1.='pValue';
+60         		format &var1. 5.3 P&var1. pValue6.4;
+61         	run;
+62
+63         %mend spearmanCorr;
+64
+65
+66         data tw;
+67           do i=1 to 20;
+68             site=1+mod(i,2);
+69             homing=log10(5+i*1.3+mod(i*i,7));
+70             temp=10+mod(i*3,11);
+71             vol=2+mod(i*5,9)+i/10;
+72             output;
+73           end;
+74         run;
+
+NOTE: The data set WORK.TW has 20 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         %spearmanCorr(data=tw, by_groups=site, var1=homing, var2=temp);
+NOTE: There were 20 observations read from the data set WORK.TW.
+NOTE: The data set WORK.TW has 20 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK._SPCORR has 4 observations and 6 variables.
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 1 observations read from the data set WORK.SPCORR.
+NOTE: There were 2 observations read from the data set WORK._SPCORR.
+      WHERE Variable='temp';
+NOTE: The data set WORK.SPCORR has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76         %spearmanCorr(data=tw, by_groups=site, var1=homing, var2=vol);
+NOTE: There were 20 observations read from the data set WORK.TW.
+NOTE: The data set WORK.TW has 20 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK._SPCORR has 4 observations and 6 variables.
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.SPCORR.
+NOTE: There were 2 observations read from the data set WORK._SPCORR.
+      WHERE Variable='vol';
+NOTE: The data set WORK.SPCORR has 4 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77         proc print data=spCorr; run;
+
+NOTE: There were 4 observations read from the data set WORK.SPCORR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

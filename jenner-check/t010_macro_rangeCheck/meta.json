@@ -1,0 +1,7 @@
+{
+  "bundle": "t010_macro_rangeCheck",
+  "source_file": "editCheck_range.sas",
+  "source_blob_sha": "53e3b0700b70ddd5ba973b75bd9ba818724856b5",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %rangeCheck called inside a data step on four CRF rows; original file plus caller"
+}

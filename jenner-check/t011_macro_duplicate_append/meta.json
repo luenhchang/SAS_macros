@@ -1,0 +1,7 @@
+{
+  "bundle": "t011_macro_duplicate_append",
+  "source_file": "duplicate_APPEND.sas",
+  "source_blob_sha": "8a50e62efc0aed1d2c1ceb4cd2d23e82a4dcf516",
+  "source_commit": "e29f0d8a96dac69c34166d2fc008263d20ff4298",
+  "notes": "macro %duplicate_append called with two data sets; original file plus caller"
+}
